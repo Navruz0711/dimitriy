@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дмитрий Сотников — Эксперт гостиничного бизнеса</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dark: #8B6914;
+    --bg-dark: #0D0D0D;
+    --bg-card: #141414;
+    --bg-card2: #1A1A1A;
+    --text-main: #F0EDE8;
+    --text-muted: #888;
+    --white: #fff;
+    --radius: 12px;
+    --transition: 0.35s cubic-bezier(.4,0,.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Raleway', sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #111; }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    transition: var(--transition);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .logo {
+    width: 42px; height: 42px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 900;
+    color: #0D0D0D;
+    letter-spacing: -1px;
+    flex-shrink: 0;
+  }
+
+  .header-phone {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color var(--transition);
+  }
+  .header-phone:hover { color: var(--gold); }
+
+  .header-right {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .social-icon {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 14px;
+    transition: var(--transition);
+  }
+  .social-icon:hover {
+    background: var(--gold);
+    color: #0D0D0D;
+    border-color: var(--gold);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: rgba(13,13,13,0.98);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    padding: 32px 40px;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    flex-direction: column;
+    gap: 20px;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: color var(--transition);
+  }
+  .mobile-nav a:hover { color: var(--gold); }
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 100px 0 80px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 65%),
+      radial-gradient(ellipse 30% 40% at 20% 80%, rgba(201,168,76,0.05) 0%, transparent 50%),
+      linear-gradient(180deg, #0D0D0D 0%, #111 100%);
+  }
+
+  .hero-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 80px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+
+  .hero-divider {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 32px;
+    width: 100%;
+    max-width: 560px;
+  }
+  .hero-divider-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+  }
+  .hero-divider-text {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3.5vw, 40px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--white);
+    margin-bottom: 20px;
+    max-width: 700px;
+  }
+
+  .hero-text {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 540px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: #0D0D0D;
+    text-decoration: none;
+    padding: 16px 36px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 24px rgba(201,168,76,0.35);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 36px rgba(201,168,76,0.5);
+  }
+  .btn-arrow { font-size: 18px; }
+
+  .hero-note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  section { padding: 80px 0; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    text-align: center;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 15px;
+    max-width: 560px;
+    margin: 0 auto 40px;
+  }
+
+  .losses-section {
+    background: linear-gradient(180deg, #111 0%, #0D0D0D 100%);
+    padding: 60px 0 50px;
+  }
+
+  .losses-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .loss-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  .loss-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0;
+    transition: var(--transition);
+  }
+  .loss-card:hover {
+    border-color: rgba(201,168,76,0.35);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .loss-card:hover::before { opacity: 1; }
+
+  .loss-icon {
+    width: 48px; height: 48px;
+    margin-bottom: 16px;
+    color: var(--gold);
+    font-size: 26px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(201,168,76,0.08);
+    border-radius: 10px;
+  }
+
+  .loss-card h3 {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .loss-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.05));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: var(--radius);
+    padding: 24px 32px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .highlight-box-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    color: #0D0D0D;
+  }
+
+  .highlight-box p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-main);
+    font-weight: 500;
+  }
+
+  .highlight-box p em {
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .inside-section {
+    background: var(--bg-dark);
+    padding: 50px 0 60px;
+  }
+
+  .inside-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .inside-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius);
+    padding: 32px;
+    transition: var(--transition);
+  }
+  .inside-card:hover {
+    border-color: rgba(201,168,76,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+
+  .inside-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .inside-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  .view-section {
+    background: linear-gradient(180deg, #0D0D0D, #111);
+    padding: 50px 0 60px;
+  }
+
+  .view-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+    margin-bottom: 32px;
+  }
+
+  .view-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .view-left p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .view-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .view-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--text-main);
+    font-weight: 500;
+  }
+
+  .view-list li::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 8px;
+    flex-shrink: 0;
+  }
+
+  .view-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .task-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: var(--transition);
+  }
+  .task-card:hover {
+    background: var(--bg-card2);
+    border-color: rgba(201,168,76,0.4);
+  }
+
+  .task-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    color: var(--gold);
+  }
+
+  .task-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .task-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .three-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .three-card {
+    background: var(--bg-card2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: var(--transition);
+  }
+  .three-card:hover {
+    border-color: rgba(201,168,76,0.2);
+    transform: translateY(-3px);
+  }
+
+  .three-card-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--gold);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .three-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .experience-section {
+    background: var(--bg-dark);
+    padding: 50px 0 60px;
+  }
+
+  .experience-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .exp-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+
+  .exp-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .exp-tag {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+    transition: var(--transition);
+  }
+  .exp-tag:hover { border-color: rgba(201,168,76,0.25); }
+  .exp-tag-icon { font-size: 20px; color: var(--gold); }
+
+  .exp-right {
+    position: relative;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 16px;
+    padding: 40px;
+  }
+
+  .exp-quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    line-height: 1;
+    color: rgba(201,168,76,0.3);
+    margin-bottom: -20px;
+  }
+
+  .exp-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  .articles-section {
+    background: linear-gradient(180deg, #111, #0D0D0D);
+    padding: 50px 0 80px;
+  }
+
+  .filter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+
+  .filter-tab {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 18px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'Raleway', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .filter-tab.active,
+  .filter-tab:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #0D0D0D;
+  }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .article-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+  }
+  .article-card:hover {
+    border-color: rgba(201,168,76,0.25);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+  }
+
+  .article-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #1a1a1a, #222);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .article-img-placeholder {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    color: rgba(201,168,76,0.4);
+  }
+  .article-img-placeholder span { font-size: 28px; }
+  .article-img-placeholder small { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  .article-body {
+    padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .article-tag {
+    font-size: 11px; font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .article-date { font-size: 11px; color: var(--text-muted); }
+
+  .article-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .article-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    flex: 1;
+    margin-bottom: 20px;
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    background: transparent;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+    align-self: flex-start;
+  }
+  .btn-outline:hover {
+    background: var(--gold);
+    color: #0D0D0D;
+    border-color: var(--gold);
+  }
+
+  .contacts-section {
+    background: var(--bg-dark);
+    padding: 80px 0;
+  }
+
+  .contacts-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contacts-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .contacts-left p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .contact-item-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .contact-item-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+
+  .contact-item-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+  .contact-item-value:hover { color: var(--gold); }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .form-input,
+  .form-textarea {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--text-main);
+    font-family: 'Raleway', sans-serif;
+    font-size: 14px;
+    transition: border-color var(--transition);
+    outline: none;
+    width: 100%;
+  }
+  .form-input::placeholder,
+  .form-textarea::placeholder { color: var(--text-muted); }
+  .form-input:focus,
+  .form-textarea:focus { border-color: rgba(201,168,76,0.5); }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+
+  /* ── UPDATED: agreement with two links ── */
+  .form-agree {
+   
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    line-height: 1.5;
+
+  }
+
+  .form-agree input[type="checkbox"] {
+    width: 18px; height: 18px;
+    accent-color: var(--gold);
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .form-agree a {
+    color: var(--gold);
+    text-decoration: underline;
+  }
+
+  .btn-submit {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: #0D0D0D;
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: var(--transition);
+    box-shadow: 0 4px 24px rgba(201,168,76,0.3);
+  }
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 36px rgba(201,168,76,0.5);
+  }
+
+  /* ── UPDATED FOOTER: only copyright, centered ── */
+  footer {
+    background: #0A0A0A;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 20px 0;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-copy {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .losses-grid { grid-template-columns: 1fr 1fr; }
+    .inside-grid,
+    .view-top,
+    .experience-inner,
+    .contacts-inner { grid-template-columns: 1fr; gap: 32px; }
+    .articles-grid { grid-template-columns: 1fr 1fr; }
+    .three-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .header-inner { padding: 0 20px; }
+    .hero-container,
+    .container { padding: 0 20px; }
+    .losses-grid { grid-template-columns: 1fr; }
+    .articles-grid { grid-template-columns: 1fr; }
+    .three-grid { grid-template-columns: 1fr; }
+    .hamburger { display: flex; }
+    .header-right { display: none; }
+    .footer-inner { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="logo">ДС</div>
+      <a href="tel:+79255050113" class="header-phone">+7 (925) 505-01-13</a>
+    </div>
+    <div class="header-right">
+      <a href="https://wa.me/79255050113" class="social-icon" title="WhatsApp">💬</a>
+      <a href="https://t.me/dsotnikov" class="social-icon" title="Telegram">✈</a>
+      <a href="https://vk.com/sotnikov" class="social-icon" title="ВКонтакте">🔵</a>
+    </div>
+    <button class="hamburger" onclick="this.classList.toggle('open'); document.querySelector('.mobile-nav').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="mobile-nav">
+  <a href="#losses">Где теряет выручку</a>
+  <a href="#inside">Что внутри</a>
+  <a href="#view">Как я смотрю</a>
+  <a href="#experience">Опыт</a>
+  <a href="#articles">Статьи</a>
+  <a href="#contacts">Контакты</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-container">
+    <div class="hero-label">Эксперт гостиничного бизнеса</div>
+    <h1 class="hero-name">Дмитрий<br>Сотников</h1>
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <div class="hero-divider-text">10+ лет практики</div>
+    </div>
+    <h2 class="hero-headline">В отеле уже есть деньги,<br>не все доходят до владельца</h2>
+    <p class="hero-text">
+      Помогаю увидеть, где отель теряет выручку, и что нужно изменить, чтобы зарабатывать больше: контроль заселений, прямые бронирования и доход от дополнительных услуг.
+    </p>
+    <a href="#contacts" class="btn-primary">
+      Связаться со мной <span class="btn-arrow">→</span>
+    </a>
+    <p class="hero-note">Без лишнего. Сразу по сути.</p>
+  </div>
+</section>
+
+<section class="losses-section" id="losses">
+  <div class="container">
+    <h2 class="section-title">Где отель теряет выручку</h2>
+    <p class="section-subtitle">Обычно это несколько точек, которые долго остаются без внимания</p>
+    <div class="losses-grid">
+      <div class="loss-card">
+        <div class="loss-icon">📊</div>
+        <h3>Нет контроля заселений</h3>
+        <p>Персонал работает без системы. Реальная картина загрузки не совпадает с отчётами.</p>
+      </div>
+      <div class="loss-card">
+        <div class="loss-icon">💸</div>
+        <h3>Агрегаторы съедают маржу</h3>
+        <p>Комиссии OTA достигают 25–30%. Прямые продажи не выстроены или не работают.</p>
+      </div>
+      <div class="loss-card">
+        <div class="loss-icon">🔄</div>
+        <h3>Гости не возвращаются</h3>
+        <p>Нет программы удержания. Повторные бронирования случайны, а не системны.</p>
+      </div>
+      <div class="loss-card">
+        <div class="loss-icon">🛎</div>
+        <h3>Допуслуги не продаются</h3>
+        <p>Завтраки, трансферы, экскурсии — всё есть, но гости об этом не знают или не покупают.</p>
+      </div>
+    </div>
+    <div class="highlight-box">
+      <div class="highlight-box-icon">💡</div>
+      <p>Потери можно сократить, позиции — поднять, но <em>по-настоящему сильный результат</em> появляется только там, где порядок в работе держится на качественном сервисе и гостеприимном персонале.</p>
+    </div>
+  </div>
+</section>
+
+<section class="inside-section" id="inside">
+  <div class="container">
+    <h2 class="section-title">Что происходит внутри</h2>
+    <p class="section-subtitle">Снаружи всё может выглядеть стабильно: гости есть, загрузка есть, работа идёт. Но если смотреть глубже, становится видно, где именно отель теряет выручку.</p>
+    <div class="inside-grid">
+      <div class="inside-card">
+        <div class="task-icon" style="margin-bottom:16px;width:44px;height:44px;font-size:20px;display:flex;align-items:center;justify-content:center;background:rgba(201,168,76,0.1);border-radius:10px;">💰</div>
+        <h3>Где деньги на самом деле</h3>
+        <p>Они уже внутри отеля. Но часть из них не доходит до владельца.</p>
+      </div>
+      <div class="inside-card">
+        <div class="task-icon" style="margin-bottom:16px;width:44px;height:44px;font-size:20px;display:flex;align-items:center;justify-content:center;background:rgba(201,168,76,0.1);border-radius:10px;">📋</div>
+        <h3>Что я делаю</h3>
+        <p>Навожу порядок в ключевых точках, которые влияют на выручку и делают работу отеля понятнее для собственника.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view-section" id="view">
+  <div class="container">
+    <div class="view-top">
+      <div class="view-left">
+        <h2>Как я смотрю на отель</h2>
+        <p>Отель — это не просто номера и загрузка. Это место, где гость должен захотеть:</p>
+        <ul class="view-list">
+          <li>остаться</li>
+          <li>охотно заплатить</li>
+          <li>вернуться</li>
+          <li>посоветовать другим</li>
+        </ul>
+        <br>
+        <p>Если посмотреть, видно, из чего это складывается.</p>
+      </div>
+      <div class="view-right">
+        <div class="task-card">
+          <div class="task-icon">🎯</div>
+          <div>
+            <h4>Задача</h4>
+            <p>Понять, что мешает этому сейчас. И что нужно изменить, чтобы порядок внутри отеля начал работать на выручку владельца.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="three-grid">
+      <div class="three-card">
+        <div class="three-card-title">🔁 Почему гости не возвращаются</div>
+        <p>Гость не возвращается достаточно повторно или выбирает этот отель очень редко снова.</p>
+      </div>
+      <div class="three-card">
+        <div class="three-card-title">💰 Где деньги на самом деле</div>
+        <p>Они уже внутри отеля. Но часть из них не доходит до владельца.</p>
+      </div>
+      <div class="three-card">
+        <div class="three-card-title">📋 Что я делаю</div>
+        <p>Навожу порядок в ключевых точках, которые влияют на выручку и делают работу отеля понятнее для собственника.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="experience-section" id="experience">
+  <div class="container">
+    <div class="experience-inner">
+      <div class="exp-left">
+        <h2>Работаю с отелями более 10 лет</h2>
+        <div class="exp-tags">
+          <div class="exp-tag">
+            <span class="exp-tag-icon">🖥</span>
+            С 2006 года — системы контроля доступа
+          </div>
+          <div class="exp-tag">
+            <span class="exp-tag-icon">🏨</span>
+            С 2013 — работа внутри отелей
+          </div>
+        </div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-quote-mark">"</div>
+        <p class="exp-quote">Такие ситуации не единичны. Они повторяются от отеля к отелю. После работы остаётся не разбор, а понятная система.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="articles-section" id="articles">
+  <div class="container">
+    <h2 class="section-title">Статьи</h2>
+    <p class="section-subtitle">Публикации о гостиничном бизнесе, SEO-продвижении, прямых бронированиях, сайтах для отелей и гостиничных технологиях.</p>
+    <div class="filter-tabs">
+      <button class="filter-tab active">🔍 Все</button>
+      <button class="filter-tab">🔎 SEO</button>
+      <button class="filter-tab">🏨 Сайт отеля</button>
+      <button class="filter-tab">📅 Прямые бронирования</button>
+      <button class="filter-tab">🏠 Контроль заселений</button>
+      <button class="filter-tab">⚙ Технологии</button>
+    </div>
+    <div class="articles-grid">
+      <div class="article-card">
+        <div class="article-img">
+          <div class="article-img-placeholder">
+            <span>🔍</span>
+            <small>Фото статьи</small>
+          </div>
+        </div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-tag">🔎 SEO</span>
+            <span class="article-date">Апрель 2025</span>
+          </div>
+          <div class="article-title">Как поднять сайт отеля в топ без агрегаторов</div>
+          <div class="article-text">Разбор реального кейса: что изменили на сайте и как изменилась видимость в поиске за 3 месяца.</div>
+          <a href="#" class="btn-outline">Читать →</a>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="article-img">
+          <div class="article-img-placeholder">
+            <span>💳</span>
+            <small>Фото статьи</small>
+          </div>
+        </div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-tag">📅 Бронирования</span>
+            <span class="article-date">Март 2025</span>
+          </div>
+          <div class="article-title">Прямые бронирования: как снизить зависимость от OTA</div>
+          <div class="article-text">Пошаговый план для небольших отелей, которые хотят зарабатывать без комиссий Booking и Airbnb.</div>
+          <a href="#" class="btn-outline">Читать →</a>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="article-img">
+          <div class="article-img-placeholder">
+            <span>📊</span>
+            <small>Фото статьи</small>
+          </div>
+        </div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-tag">🏠 Контроль</span>
+            <span class="article-date">Февраль 2025</span>
+          </div>
+          <div class="article-title">Контроль заселений: почему это важнее CRM</div>
+          <div class="article-text">Когда собственник не видит, кто и когда въезжает — это не проблема технологий, это проблема системы.</div>
+          <a href="#" class="btn-outline">Читать →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contacts-section" id="contacts">
+  <div class="container">
+    <p class="section-label" style="text-transform: capitalize;">Контакты</p>
+    <div class="contacts-inner">
+      <div class="contacts-left">
+        <h2>Написать, позвонить или оставить заявку.</h2>
+        <p>Быстро отвечаю на все обращения.</p>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Телефон</div>
+            <a href="tel:+79255050113" class="contact-item-value">+7 (925) 505-01-13</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉</div>
+          <div>
+            <div class="contact-item-label">E-mail</div>
+            <a href="mailto:mail@sotnikov.com.ru" class="contact-item-value">mail@sotnikov.com.ru</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✈</div>
+          <div>
+            <div class="contact-item-label">Telegram</div>
+            <a href="https://t.me/dsotnikov" class="contact-item-value">@dsotnikov</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🔵</div>
+          <div>
+            <div class="contact-item-label">ВКонтакте</div>
+            <a href="https://vk.com/sotnikov" class="contact-item-value">vk.com/sotnikov</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <form class="contact-form" onsubmit="return false;">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Ваше имя</label>
+              <input class="form-input" type="text" placeholder="Иван Иванов">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Телефон</label>
+              <input class="form-input" type="tel" placeholder="+7 (___) ___-__-__">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-mail</label>
+            <input class="form-input" type="email" placeholder="example@mail.ru">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Расскажите о задаче</label>
+            <textarea class="form-textarea" placeholder="Опишите вашу ситуацию или вопрос…"></textarea>
+          </div>
+          <button class="btn-submit" type="submit">Отправить заявку →</button>
+          <!-- UPDATED: two links in agreement -->
+          <label class="form-agree">
+            <input type="checkbox">
+            Я ознакомлен с <a href="#">политикой конфиденциальности</a> и <a href="#">пользовательским соглашением</a>
+          </label>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UPDATED FOOTER: only copyright, centered -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 Дмитрий Сотников. Все права защищены.</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
